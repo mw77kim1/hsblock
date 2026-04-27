@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a3a52">
+<title>한성콘크리트 — 보강토 옹벽 솔루션</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* ========== Design Tokens ========== */
+:root{
+  --c-primary:#1a3a52;
+  --c-primary-700:#102a3d;
+  --c-accent:#c2693a;
+  --c-accent-soft:#e8b894;
+  --c-bg:#f7f5f2;
+  --c-surface:#ffffff;
+  --c-surface-2:#efece7;
+  --c-text:#1f2937;
+  --c-text-muted:#6b7280;
+  --c-line:#e5e1da;
+  --c-concrete:#a8a29a;
+  --c-concrete-dark:#5b5953;
+  --c-success:#3f7d4e;
+  --c-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  --c-shadow-lg: 0 4px 12px rgba(15,23,42,.06), 0 24px 48px rgba(15,23,42,.10);
+  --r-xs:6px;--r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;
+  --tap:44px;
+  --max:480px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+/* ========== Reset ========== */
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size:15px; line-height:1.55; color:var(--c-text);
+  background:var(--c-bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  letter-spacing:-0.01em;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;text-decoration:none;}
+
+/* ========== App Shell ========== */
+.app{
+  position:relative; min-height:100vh; min-height:100dvh;
+  max-width:var(--max); margin:0 auto;
+  background:var(--c-bg);
+  display:flex; flex-direction:column;
+  box-shadow: 0 0 1px rgba(0,0,0,.05);
+  overflow:hidden;
+}
+@media (min-width: 540px){
+  body{ background: linear-gradient(180deg, #ece8e0 0%, #d8d2c6 100%); padding:24px 0; }
+  .app{ border-radius:32px; min-height:calc(100dvh - 48px); box-shadow: var(--c-shadow-lg); }
+}
+
+/* ========== Top Bar ========== */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  padding: calc(14px + var(--safe-top)) 18px 14px;
+  background: rgba(247,245,242,.86);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.topbar.scrolled{ border-bottom-color: var(--c-line); }
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand-mark{
+  width:36px;height:36px;border-radius:10px;
+  background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-700) 100%);
+  color:#fff; display:grid;place-items:center; font-weight:800; font-size:13px;
+  letter-spacing:0;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.12), 0 4px 10px rgba(26,58,82,.25);
+}
+.brand-text{ display:flex; flex-direction:column; line-height:1.1; }
+.brand-text strong{ font-size:15px; font-weight:700; }
+.brand-text span{ font-size:11px; color:var(--c-text-muted); letter-spacing:.04em; }
+.topbar-actions{ display:flex; gap:6px; }
+.icon-btn{
+  width:var(--tap); height:var(--tap); border-radius:50%;
+  display:grid; place-items:center;
+  color:var(--c-primary);
+  transition: background .15s;
+}
+.icon-btn:active{ background: var(--c-surface-2); }
+
+/* ========== Main / Pages ========== */
+main{ flex:1; padding-bottom: calc(96px + var(--safe-bottom)); }
+.page{ display:none; animation: fadeUp .35s ease both; }
+.page.active{ display:block; }
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(8px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+/* ========== Section Helpers ========== */
+.sec{ padding: 22px 18px; }
+.sec-tight{ padding: 16px 18px; }
+.sec-title{ font-size:20px; font-weight:800; letter-spacing:-0.02em; margin: 0 0 4px; }
+.sec-sub{ font-size:13px; color:var(--c-text-muted); margin:0 0 16px; }
+.eyebrow{
+  display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em;
+  color:var(--c-accent); text-transform:uppercase; margin-bottom:8px;
+}
+
+/* ========== HOME ========== */
+.hero{
+  position:relative; margin: 6px 14px 0; border-radius: var(--r-xl);
+  background:
+    radial-gradient(120% 80% at 80% 0%, rgba(194,105,58,.18) 0%, transparent 55%),
+    radial-gradient(120% 80% at 0% 100%, rgba(26,58,82,.45) 0%, transparent 60%),
+    linear-gradient(160deg, #21425b 0%, #122939 100%);
+  color:#fff; overflow:hidden;
+  padding: 26px 22px 24px;
+  min-height: 360px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  box-shadow: var(--c-shadow);
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='110' viewBox='0 0 220 110'><g fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1'><rect x='0.5' y='0.5' width='59' height='29'/><rect x='59.5' y='0.5' width='59' height='29'/><rect x='118.5' y='0.5' width='59' height='29'/><rect x='30' y='29.5' width='59' height='29'/><rect x='89' y='29.5' width='59' height='29'/><rect x='148' y='29.5' width='59' height='29'/><rect x='0.5' y='58.5' width='59' height='29'/><rect x='59.5' y='58.5' width='59' height='29'/><rect x='118.5' y='58.5' width='59' height='29'/></g></svg>");
+  background-size: 220px 110px; opacity:.9; pointer-events:none;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,1));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,1));
+}
+.hero-eyebrow{ position:relative; font-size:11px; font-weight:700; letter-spacing:.18em; color:var(--c-accent-soft); }
+.hero h1{
+  position:relative; margin:8px 0 0; font-size:30px; line-height:1.18; letter-spacing:-0.025em;
+  font-weight:800;
+}
+.hero h1 em{ font-style:normal; color:var(--c-accent-soft); }
+.hero p{ position:relative; margin:12px 0 0; color:rgba(255,255,255,.78); font-size:14px; max-width: 32ch; }
+.hero-cta{
+  position:relative; margin-top:22px; display:inline-flex; align-items:center; gap:8px;
+  padding:12px 18px; border-radius:999px; background:#fff; color:var(--c-primary);
+  font-weight:700; font-size:14px; align-self:flex-start;
+  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+  transition: transform .15s;
+}
+.hero-cta:active{ transform: scale(.97); }
+
+.kpi-row{
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;
+  padding: 16px 14px 0;
+}
+.kpi{
+  background: var(--c-surface); border:1px solid var(--c-line); border-radius: var(--r-md);
+  padding:14px 12px; text-align:left;
+}
+.kpi-num{ font-size:22px; font-weight:800; color:var(--c-primary); letter-spacing:-0.02em; }
+.kpi-num small{ font-size:12px; font-weight:700; color:var(--c-text-muted); margin-left:2px; }
+.kpi-label{ font-size:11px; color:var(--c-text-muted); margin-top:2px; }
+
+.feature-list{
+  margin:14px 18px 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px;
+}
+.feature{
+  display:grid; grid-template-columns: 40px 1fr; gap:14px; align-items:flex-start;
+  background: var(--c-surface); border:1px solid var(--c-line); border-radius: var(--r-md);
+  padding: 14px;
+}
+.feature-ico{
+  width:40px;height:40px;border-radius:10px;
+  background: var(--c-surface-2); color:var(--c-primary);
+  display:grid;place-items:center;
+}
+.feature h3{ margin:0 0 2px; font-size:14px; font-weight:700; }
+.feature p{ margin:0; font-size:12.5px; color:var(--c-text-muted); line-height:1.5; }
+
+.std-row{
+  margin:18px 18px 0; display:flex; gap:8px; flex-wrap:wrap;
+}
+.std-chip{
+  font-size:11px; font-weight:600; padding:6px 10px; border-radius:999px;
+  background:var(--c-surface); border:1px solid var(--c-line); color:var(--c-text-muted);
+}
+.std-chip strong{ color:var(--c-primary); }
+
+/* ========== PRODUCT ========== */
+.product-hero{
+  margin: 6px 14px 0; border-radius: var(--r-xl);
+  background: linear-gradient(170deg, #ece5d9 0%, #d8cfbf 100%);
+  padding: 22px;
+  position:relative; overflow:hidden;
+}
+.product-hero::after{
+  content:""; position:absolute; right:-30px; bottom:-30px; width:220px; height:220px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='%23a8a29a' fill-opacity='.35'><rect x='10' y='80' width='80' height='40' rx='2'/><rect x='95' y='80' width='80' height='40' rx='2'/><rect x='52' y='125' width='80' height='40' rx='2'/></g></svg>");
+  background-repeat:no-repeat; background-size:contain; opacity:.7;
+}
+.product-hero .eyebrow{ color:var(--c-accent); }
+.product-hero h2{ margin: 4px 0 6px; font-size:24px; letter-spacing:-0.02em; font-weight:800; }
+.product-hero p{ margin:0; color:var(--c-concrete-dark); font-size:13.5px; max-width: 28ch; }
+
+/* Block Render */
+.block-viz{
+  margin:18px 18px 0; padding: 18px;
+  background:var(--c-surface); border:1px solid var(--c-line); border-radius: var(--r-md);
+}
+.block-viz svg{ width:100%; height:auto; }
+.dim-legend{
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:14px;
+}
+.dim{
+  text-align:center; padding:10px 6px; border-radius:var(--r-sm);
+  background: var(--c-surface-2);
+}
+.dim-key{ font-size:10px; color:var(--c-text-muted); letter-spacing:.08em; font-weight:600; }
+.dim-val{ font-size:15px; font-weight:800; color:var(--c-primary); margin-top:2px; }
+.dim-val small{ font-weight:600; color:var(--c-text-muted); margin-left:1px; }
+
+/* Spec Table */
+.spec{
+  margin: 14px 18px 0; background:var(--c-surface); border:1px solid var(--c-line);
+  border-radius: var(--r-md); overflow:hidden;
+}
+.spec-row{
+  display:grid; grid-template-columns: 110px 1fr; gap:12px;
+  padding: 12px 16px; border-top:1px solid var(--c-line);
+  align-items:baseline;
+}
+.spec-row:first-child{ border-top:0; }
+.spec-key{ font-size:12px; color:var(--c-text-muted); font-weight:600; }
+.spec-val{ font-size:13.5px; font-weight:600; }
+.spec-val .unit{ font-size:11px; color:var(--c-text-muted); margin-left:2px; font-weight:500; }
+.spec-val .pass{ display:inline-block; margin-left:6px; font-size:10px; padding:2px 6px; border-radius:6px; background:#e8f1ea; color:var(--c-success); font-weight:700; }
+
+/* Application Matrix */
+.app-matrix{
+  margin: 14px 18px 0; padding: 16px; border-radius: var(--r-md);
+  background:var(--c-surface); border:1px solid var(--c-line);
+}
+.app-matrix h3{ margin:0 0 10px; font-size:13px; font-weight:700; }
+.matrix-grid{
+  display:grid; grid-template-columns: 1fr 1fr; gap:8px;
+}
+.matrix-item{
+  padding:10px; border-radius: var(--r-sm); background:var(--c-surface-2);
+  display:flex; align-items:center; gap:8px;
+}
+.matrix-dot{ width:8px;height:8px;border-radius:50%; flex:none; }
+.matrix-dot.ok{ background: var(--c-success); }
+.matrix-dot.cond{ background: var(--c-accent); }
+.matrix-item span{ font-size:12px; font-weight:600; }
+.matrix-item small{ display:block; font-size:10.5px; color:var(--c-text-muted); font-weight:500; }
+
+/* Variant cards */
+.variant-row{
+  margin: 14px 18px 0; display:grid; gap:10px; grid-template-columns: 1fr 1fr;
+}
+.variant{
+  background:var(--c-surface); border:1px solid var(--c-line); border-radius: var(--r-md);
+  padding:14px; display:flex; flex-direction:column; gap:6px;
+}
+.variant-tag{ font-size:10px; letter-spacing:.1em; color:var(--c-accent); font-weight:700; }
+.variant h4{ margin:0; font-size:14px; font-weight:700; }
+.variant p{ margin:0; font-size:11.5px; color:var(--c-text-muted); }
+
+/* Construction Diagram */
+.diagram{
+  margin: 14px 18px 0; padding: 14px; border-radius: var(--r-md);
+  background:var(--c-surface); border:1px solid var(--c-line);
+}
+.diagram h3{ margin:0 0 10px; font-size:13px; font-weight:700; }
+.diagram svg{ width:100%; height:auto; }
+
+/* ========== Category Bar (PRODUCT) ========== */
+.cat-bar{
+  position:sticky; top: calc(var(--safe-top) + 64px); z-index:20;
+  background: rgba(247,245,242,.92);
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  padding: 10px 14px 8px;
+}
+.cat-scroll{
+  display:flex; gap:8px; overflow-x:auto; padding:2px 0 4px;
+  scrollbar-width:none;
+}
+.cat-scroll::-webkit-scrollbar{display:none;}
+.cat{
+  white-space:nowrap; padding: 9px 14px; border-radius:999px;
+  background:var(--c-surface); border:1px solid var(--c-line);
+  font-size:13px; font-weight:700; color:var(--c-text-muted);
+  flex:none; transition: all .15s;
+}
+.cat.active{
+  background: var(--c-primary); border-color:var(--c-primary); color:#fff;
+  box-shadow: 0 4px 10px rgba(26,58,82,.25);
+}
+
+/* Product List & Cards */
+.cat-header{
+  margin: 16px 18px 4px;
+}
+.cat-header .eyebrow{ color:var(--c-accent); }
+.cat-header h2{ margin:4px 0 4px; font-size:20px; font-weight:800; letter-spacing:-0.02em; }
+.cat-header p{ margin:0; font-size:12.5px; color:var(--c-text-muted); line-height:1.55; }
+
+.product-grid{
+  padding: 12px 14px 20px;
+  display:grid; grid-template-columns: 1fr; gap:14px;
+}
+@media (min-width: 460px){
+  .product-grid{ grid-template-columns: 1fr 1fr; }
+}
+.product-card{
+  background:var(--c-surface); border:1px solid var(--c-line); border-radius: var(--r-lg);
+  overflow:hidden; box-shadow: var(--c-shadow);
+  display:flex; flex-direction:column;
+}
+.product-photo{
+  position:relative; aspect-ratio: 4/3;
+  background:
+    linear-gradient(135deg, #d8d2c6 0%, #a8a29a 100%);
+  overflow:hidden;
+}
+.product-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.product-photo.placeholder::before{
+  content:""; position:absolute; inset:0;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.08) 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+.product-photo .ph-icon{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  color:rgba(255,255,255,.85);
+  font-size:11px; font-weight:700; letter-spacing:.06em;
+}
+.product-photo .ph-icon svg{ margin-bottom:6px; opacity:.85; }
+.product-tag{
+  position:absolute; top:10px; left:10px;
+  font-size:10px; font-weight:800; letter-spacing:.06em;
+  padding:4px 9px; border-radius:6px;
+  background: rgba(15,23,42,.78); color:#fff;
+  backdrop-filter: blur(6px);
+}
+.product-tag.new{ background: rgba(194,105,58,.92); }
+.product-tag.eco{ background: rgba(63,125,78,.92); }
+
+.product-body{ padding: 14px 14px 16px; flex:1; display:flex; flex-direction:column; }
+.product-body h3{ margin:0 0 8px; font-size:15px; font-weight:800; letter-spacing:-0.01em; }
+.product-size{
+  display:inline-block;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size:13px; font-weight:700; color:var(--c-primary);
+  background: var(--c-surface-2); padding: 5px 9px; border-radius: 7px;
+  margin-bottom:10px;
+}
+.product-size small{ color:var(--c-text-muted); font-weight:500; margin: 0 2px; }
+
+.product-meta{
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:6px;
+  margin-top:auto; padding-top:10px; border-top:1px dashed var(--c-line);
+}
+.pm{ text-align:left; }
+.pm-key{ font-size:9.5px; color:var(--c-text-muted); font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+.pm-val{ font-size:12.5px; font-weight:800; color:var(--c-primary); margin-top:1px; }
+
+/* 4-color photo grid for fence/wall block */
+.product-photo.grid4{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap:2px;
+  background:#fff;
+}
+.color-cell{
+  position:relative; overflow:hidden; background:#f7f5f2;
+}
+.color-cell img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.color-cell-label{
+  position:absolute; bottom:5px; left:5px;
+  background: rgba(15,23,42,.78); color:#fff;
+  font-size:9px; font-weight:700; padding:2px 6px;
+  border-radius:4px; letter-spacing:.02em;
+  backdrop-filter: blur(4px);
+}
+.color-count-tag{
+  position:absolute; top:10px; left:10px;
+  font-size:10px; font-weight:800; letter-spacing:.06em;
+  padding:4px 9px; border-radius:6px;
+  background: rgba(194,105,58,.92); color:#fff;
+  backdrop-filter: blur(6px);
+  z-index:2;
+}
+
+.product-colors{
+  display:flex; gap:5px; margin-top:10px; flex-wrap:wrap;
+}
+.color-dot{
+  width:18px; height:18px; border-radius:50%;
+  border:1px solid rgba(0,0,0,.1);
+  position:relative;
+}
+.color-dot[title]:hover::after{
+  content:attr(title); position:absolute; bottom:120%; left:50%; transform:translateX(-50%);
+  background:#1f2937; color:#fff; font-size:10px; padding:3px 7px; border-radius:4px; white-space:nowrap;
+}
+
+.cat-note{
+  margin: 6px 18px 0; padding: 10px 12px; border-radius: var(--r-sm);
+  background: var(--c-surface-2); font-size:11.5px; color: var(--c-concrete-dark);
+}
+.cat-note b{ color:var(--c-primary); }
+
+/* ========== GALLERY ========== */
+.filter-bar{
+  position:sticky; top: calc(var(--safe-top) + 64px); z-index:20;
+  padding: 8px 14px; margin: 4px 0 0;
+  background: rgba(247,245,242,.92);
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+}
+.filter-group{
+  display:flex; gap:6px; overflow-x:auto; padding: 2px 4px 8px;
+  scrollbar-width:none;
+}
+.filter-group::-webkit-scrollbar{ display:none; }
+.filter-group + .filter-group{ padding-top:0; }
+.chip{
+  white-space:nowrap; padding: 7px 12px; border-radius:999px;
+  background:var(--c-surface); border:1px solid var(--c-line);
+  font-size:12px; font-weight:600; color:var(--c-text-muted);
+  flex:none;
+  transition: all .15s;
+}
+.chip.active{
+  background: var(--c-primary); border-color:var(--c-primary); color:#fff;
+  box-shadow: 0 4px 10px rgba(26,58,82,.25);
+}
+.chip-label{ font-size:10px; color:var(--c-concrete); font-weight:700; padding: 0 6px; align-self:center; letter-spacing:.06em; }
+
+.gallery-grid{
+  padding: 4px 14px 8px; display:grid; grid-template-columns: 1fr; gap:14px;
+}
+.case{
+  background:var(--c-surface); border:1px solid var(--c-line); border-radius: var(--r-lg);
+  overflow:hidden; box-shadow: var(--c-shadow);
+}
+
+/* Case photo (시공 후 단일 이미지) */
+.case-photo{
+  position:relative; aspect-ratio: 4/3; overflow:hidden;
+  background: #efece7;
+}
+.case-photo img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition: transform .35s ease;
+}
+.case:hover .case-photo img{ transform: scale(1.03); }
+.case-photo-tag{
+  position:absolute; top:10px; right:10px;
+  font-size:10.5px; font-weight:800; letter-spacing:.06em;
+  padding:5px 10px; border-radius:999px;
+  background: rgba(194,105,58,.94); color:#fff;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 10px rgba(0,0,0,.2);
+}
+
+/* Before / After Slider (legacy, unused) */
+.ba{
+  position:relative; aspect-ratio: 4/3; overflow:hidden;
+  background:#222; user-select:none; touch-action: pan-y;
+  cursor: ew-resize;
+}
+.ba-img{
+  position:absolute; inset:0; width:100%; height:100%;
+  background-size:cover; background-position:center;
+}
+.ba-img.after{
+  clip-path: inset(0 0 0 var(--pos, 50%));
+  -webkit-clip-path: inset(0 0 0 var(--pos, 50%));
+}
+.ba-tag{
+  position:absolute; top:10px; padding:4px 10px; border-radius:999px;
+  background: rgba(15,23,42,.7); color:#fff; font-size:10px; font-weight:700; letter-spacing:.08em;
+  backdrop-filter: blur(6px);
+}
+.ba-tag.before{ left:10px; }
+.ba-tag.after{ right:10px; background: rgba(194,105,58,.92); }
+.ba-handle{
+  position:absolute; top:0; bottom:0; left: var(--pos, 50%);
+  width:2px; background:#fff;
+  transform: translateX(-50%);
+  pointer-events:none;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.2);
+}
+.ba-handle::after{
+  content:""; position:absolute; top:50%; left:50%;
+  width:38px; height:38px; border-radius:50%;
+  background:#fff; transform:translate(-50%,-50%);
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231a3a52' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'/><polyline points='9 6 15 12 9 18' transform='translate(0 0)'/></svg>");
+  background-repeat:no-repeat; background-position:center;
+}
+
+.case-body{ padding: 14px 16px 16px; }
+.case-meta{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+.case-meta span{
+  font-size:10.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 8px; border-radius:6px; background:var(--c-surface-2); color:var(--c-concrete-dark);
+}
+.case-meta span.method{ background:#e6edf3; color:var(--c-primary); }
+.case h3{ margin:2px 0 4px; font-size:15px; font-weight:700; letter-spacing:-0.01em; }
+.case p{ margin:0; font-size:12.5px; color:var(--c-text-muted); line-height:1.55; }
+.case-stats{
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-top:12px;
+  padding-top:12px; border-top:1px dashed var(--c-line);
+}
+.case-stat{ text-align:left; }
+.case-stat-key{ font-size:10px; color:var(--c-text-muted); font-weight:600; letter-spacing:.04em; }
+.case-stat-val{ font-size:13px; font-weight:800; color:var(--c-primary); }
+
+.empty{
+  margin: 30px 18px; padding: 30px 16px; text-align:center;
+  border:1px dashed var(--c-line); border-radius: var(--r-md);
+  color:var(--c-text-muted); font-size:13px;
+}
+
+/* ========== CONTACT ========== */
+.contact-card{
+  margin: 6px 14px 0; padding: 22px;
+  border-radius: var(--r-xl);
+  background: linear-gradient(160deg, var(--c-primary) 0%, var(--c-primary-700) 100%);
+  color:#fff;
+  position:relative; overflow:hidden;
+}
+.contact-card::before{
+  content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px;
+  background: radial-gradient(circle, rgba(194,105,58,.4) 0%, transparent 70%);
+}
+.contact-card .eyebrow{ color:var(--c-accent-soft); position:relative; }
+.contact-card h2{ margin: 4px 0 6px; font-size:22px; font-weight:800; letter-spacing:-0.02em; position:relative;}
+.contact-card p{ margin: 0 0 16px; color: rgba(255,255,255,.75); font-size:13px; position:relative; }
+.contact-actions{ display:grid; gap:8px; position:relative; }
+.contact-btn{
+  display:flex; align-items:center; gap:12px;
+  padding:14px 16px; border-radius: var(--r-md);
+  background: rgba(255,255,255,.08); color:#fff;
+  border:1px solid rgba(255,255,255,.14);
+  text-align:left;
+  transition: background .15s;
+}
+.contact-btn:active{ background: rgba(255,255,255,.16); }
+.contact-btn .ic{
+  width:40px;height:40px;border-radius:10px;
+  background: rgba(255,255,255,.12); display:grid; place-items:center; flex:none;
+}
+.contact-btn-key{ font-size:11px; color: rgba(255,255,255,.65); font-weight:600; }
+.contact-btn-val{ font-size:14px; font-weight:700; }
+
+.info-list{
+  margin: 14px 18px 0; background:var(--c-surface); border:1px solid var(--c-line);
+  border-radius: var(--r-md); overflow:hidden;
+}
+.info-row{
+  display:grid; grid-template-columns: 90px 1fr; gap:10px;
+  padding: 12px 16px; border-top:1px solid var(--c-line); font-size:13px;
+}
+.info-row:first-child{ border-top:0; }
+.info-row b{ color:var(--c-text-muted); font-weight:600; font-size:12px; }
+
+/* ========== Bottom Tabs ========== */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:40;
+  display:flex; justify-content:center; pointer-events:none;
+  padding: 0 12px calc(12px + var(--safe-bottom));
+}
+.tabbar-inner{
+  pointer-events:auto;
+  width:100%; max-width: calc(var(--max) - 24px);
+  background: rgba(255,255,255,.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border:1px solid var(--c-line);
+  border-radius: 22px;
+  display:grid; grid-template-columns: repeat(4, 1fr);
+  box-shadow: 0 10px 30px rgba(15,23,42,.10);
+  overflow:hidden;
+}
+.tab{
+  height:62px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3px; color:var(--c-text-muted); font-size:10.5px; font-weight:600;
+  position:relative;
+  transition: color .15s;
+}
+.tab svg{ width:22px; height:22px; }
+.tab.active{ color:var(--c-primary); }
+.tab.active::before{
+  content:""; position:absolute; top:8px; width:30px; height:3px; border-radius:3px;
+  background: var(--c-accent);
+}
+
+/* ========== Toast ========== */
+.toast{
+  position:fixed; left:50%; bottom: calc(96px + var(--safe-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(15,23,42,.92); color:#fff;
+  padding: 10px 16px; border-radius:999px; font-size:12.5px; font-weight:600;
+  opacity:0; pointer-events:none; transition: all .25s;
+  z-index:50;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+
+/* ========== Scrollbar (desktop) ========== */
+.app::-webkit-scrollbar{ width: 0; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ===== Top Bar ===== -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <div class="brand-mark">韓</div>
+      <div class="brand-text">
+        <strong>한성콘크리트</strong>
+        <span>HANSEONG CONCRETE</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" aria-label="공유" id="shareBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HOME ============ -->
+    <section class="page active" data-page="home">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">SEGMENTAL RETAINING WALL · SINCE 1998</div>
+          <h1>지반을 지키는<br><em>가장 단단한 약속</em></h1>
+          <p>보강토 옹벽 블록부터 식생·마감·잔디·담장 블록까지 — FHWA·NCMA·KDS 11 80 10 기준의 완성된 콘크리트 솔루션을 제공합니다.</p>
+        </div>
+        <button class="hero-cta" data-go="product">
+          제품 살펴보기
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-num">28<small>년</small></div>
+          <div class="kpi-label">설계·시공 경험</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">1.2<small>천+</small></div>
+          <div class="kpi-label">현장 시공 실적</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">28<small>MPa</small></div>
+          <div class="kpi-label">평균 압축강도</div>
+        </div>
+      </div>
+
+      <div class="sec sec-tight">
+        <span class="eyebrow">Why Hanseong</span>
+        <h2 class="sec-title">기준을 넘어선 품질</h2>
+      </div>
+
+      <ul class="feature-list">
+        <li class="feature">
+          <div class="feature-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h3>국제·국내 기준 동시 충족</h3>
+            <p>FHWA-NHI-10-024 / NCMA SRW Design Manual / KDS 11 80 10:2025 기반의 통합 설계·생산 관리</p>
+          </div>
+        </li>
+        <li class="feature">
+          <div class="feature-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <div>
+            <h3>모듈러 표준 블록</h3>
+            <p>500×250×330 mm 표준형 + 코너·캡 블록으로 곡선·코너·마감까지 한 번에</p>
+          </div>
+        </li>
+        <li class="feature">
+          <div class="feature-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <h3>현장 맞춤 기술지원</h3>
+            <p>설계 검토·보강재(지오그리드) 산정·시공 입회까지 엔지니어가 직접 동행</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="std-row">
+        <div class="std-chip"><strong>FHWA</strong> NHI-10-024</div>
+        <div class="std-chip"><strong>NCMA</strong> SRW Manual</div>
+        <div class="std-chip"><strong>KDS</strong> 11 80 10</div>
+        <div class="std-chip"><strong>KCS</strong> 11 80 10</div>
+        <div class="std-chip"><strong>AASHTO</strong> LRFD</div>
+      </div>
+
+      <div class="sec">
+        <span class="eyebrow">Stability</span>
+        <h2 class="sec-title">외부·내부 안정 모두 검증</h2>
+        <p class="sec-sub">활동·전도·지지력(외부) + 인장파단·인발(내부) 안전율을 KDS 기준으로 일괄 검토합니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT ============ -->
+    <section class="page" data-page="product">
+      <div class="product-hero">
+        <span class="eyebrow">PRODUCT LINEUP</span>
+        <h2>한성콘크리트<br>제품 라인업</h2>
+        <p>보강토 옹벽부터 조경·담장·잔디 블록까지<br>현장이 필요로 하는 모든 콘크리트 솔루션.</p>
+      </div>
+
+      <div class="cat-bar">
+        <div class="cat-scroll">
+          <button class="cat active" data-cat="small">소형블록</button>
+          <button class="cat" data-cat="large">대형블록</button>
+          <button class="cat" data-cat="cap">마감블록</button>
+          <button class="cat" data-cat="grass">잔디블록</button>
+          <button class="cat" data-cat="paving">보도블록</button>
+          <button class="cat" data-cat="fence">담장블록</button>
+        </div>
+      </div>
+
+      <div id="productList"></div>
+
+      <div class="sec" style="padding-top:8px;">
+        <p class="sec-sub" style="font-size:11.5px; color:var(--c-concrete-dark); margin:0;">
+          ※ 표기된 규격은 W(가로) × D(깊이) × H(높이) 순이며, 단위는 mm 입니다. 색상 추가 옵션 및 현장 맞춤 사양은 별도 문의해 주세요.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="page" data-page="gallery">
+      <div class="sec sec-tight" style="padding-bottom:6px;">
+        <span class="eyebrow">Field Records</span>
+        <h2 class="sec-title">시공 갤러리</h2>
+        <p class="sec-sub">한성콘크리트 제품이 적용된 실제 시공 현장 사진입니다.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" data-filter="method">
+          <span class="chip-label">공법</span>
+          <button class="chip active" data-value="all">전체</button>
+          <button class="chip" data-value="srw">보강토 옹벽</button>
+          <button class="chip" data-value="eco">식생 옹벽</button>
+          <button class="chip" data-value="pin">일자형 식생</button>
+        </div>
+        <div class="filter-group" data-filter="place">
+          <span class="chip-label">장소</span>
+          <button class="chip active" data-value="all">전체</button>
+          <button class="chip" data-value="house">주거·전원</button>
+          <button class="chip" data-value="industry">산업·창고</button>
+          <button class="chip" data-value="road">도로·교통</button>
+          <button class="chip" data-value="public">공공시설</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="empty" id="emptyState" style="display:none;">선택한 조건에 해당하는 사례가 없습니다.</div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="page" data-page="contact">
+      <div class="contact-card">
+        <span class="eyebrow">Inquiry</span>
+        <h2>견적·기술상담<br>한 번에 해결</h2>
+        <p>설계 검토부터 보강재 산정·시공 입회까지, 엔지니어가 직접 응대합니다.</p>
+        <div class="contact-actions">
+          <a class="contact-btn" href="tel:0313531048">
+            <span class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <div class="contact-btn-key">대표 전화</div>
+              <div class="contact-btn-val">031-353-1048</div>
+            </div>
+          </a>
+          <a class="contact-btn" href="mailto:help@hsblock.co">
+            <span class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <div>
+              <div class="contact-btn-key">이메일</div>
+              <div class="contact-btn-val">help@hsblock.co</div>
+            </div>
+          </a>
+          <a class="contact-btn" href="https://www.youtube.com/@hsblock" target="_blank" rel="noopener">
+            <span class="ic" style="background:rgba(255,0,0,.18);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M23.5 6.2c-.3-1-1.1-1.8-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6c-1 .3-1.8 1.1-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6c1-.3 1.8-1.1 2.1-2.1.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </span>
+            <div>
+              <div class="contact-btn-key">유튜브 · 블록TV</div>
+              <div class="contact-btn-val">@hsblock</div>
+            </div>
+          </a>
+          <a class="contact-btn" href="#" id="kakaoBtn">
+            <span class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+              <div class="contact-btn-key">카카오톡 채널</div>
+              <div class="contact-btn-val">@한성콘크리트</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="sec sec-tight">
+        <span class="eyebrow">Company</span>
+        <h2 class="sec-title">회사 정보</h2>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row"><b>본사</b><span>경기도 ○○시 ○○로 123</span></div>
+        <div class="info-row"><b>공장</b><span>경기 ○○공장 / 충북 ○○공장 (2개소)</span></div>
+        <div class="info-row"><b>설립</b><span>1998년</span></div>
+        <div class="info-row"><b>대표 품목</b><span>보강토 옹벽 블록, 식생 블록, 콘크리트 부속</span></div>
+        <div class="info-row"><b>인증</b><span>KS F 4002, ISO 9001, 친환경 인증</span></div>
+        <div class="info-row"><b>운영시간</b><span>평일 08:30 — 17:30 (점심 12:00 — 13:00)</span></div>
+      </div>
+
+      <div class="sec" style="padding-top:18px;">
+        <p class="sec-sub" style="font-size:11px; color:var(--c-concrete-dark); margin:0; text-align:center;">
+          © 2026 HANSEONG CONCRETE. All Rights Reserved.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Tabbar ===== -->
+  <nav class="tabbar" aria-label="주요 메뉴">
+    <div class="tabbar-inner">
+      <button class="tab active" data-tab="home" aria-label="홈">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-5h-2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="tab" data-tab="product" aria-label="제품">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>제품</span>
+      </button>
+      <button class="tab" data-tab="gallery" aria-label="갤러리">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>갤러리</span>
+      </button>
+      <button class="tab" data-tab="contact" aria-label="문의">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
+        <span>문의</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ========== Data: Gallery Cases (시공 후 사진) ==========
+   각 케이스의 photo 경로만 변경하면 사진 교체 가능.
+======================================================== */
+const CASES = [
+  {
+    id:1, method:'eco', methodLabel:'식생 옹벽', product:'엠700', place:'public', placeLabel:'공공시설',
+    title:'엠700 식생블록 시공',
+    desc:'식생블록 엠700(키 타입) 적용 — 1000×700×500 / 2장/㎡',
+    stats:[['제품','엠700'],['연결방식','키 타입'],['녹화','가능']],
+    photo:'./images/gallery/01-엠700.jpg'
+  },
+  {
+    id:2, method:'eco', methodLabel:'식생 옹벽', product:'엠700', place:'house', placeLabel:'주거·전원',
+    title:'엠700 전원주택 옹벽',
+    desc:'전원주택 부지 단차부에 식생블록 엠700 적용. 자연석 질감으로 주변 경관과 조화.',
+    stats:[['제품','엠700'],['높이','중·고']],
+    photo:'./images/gallery/02-엠700.jpg'
+  },
+  {
+    id:3, method:'eco', methodLabel:'식생 옹벽', product:'엠700', place:'public', placeLabel:'공공시설',
+    title:'엠700 공공시설 옹벽',
+    desc:'공공시설 진입부 옹벽에 엠700 식생블록 시공. 곡선부 자연 마감.',
+    stats:[['제품','엠700'],['형태','곡선']],
+    photo:'./images/gallery/03-엠700.jpg'
+  },
+  {
+    id:4, method:'eco', methodLabel:'식생 옹벽', product:'엠700', place:'road', placeLabel:'도로·교통',
+    title:'엠700 도로 옹벽 (방호벽 하부)',
+    desc:'고속도로 방호벽 하부에 엠700 식생블록 시공. 안정성과 경관성 동시 확보.',
+    stats:[['제품','엠700'],['적용','방호벽 하부']],
+    photo:'./images/gallery/04-엠700.jpg'
+  },
+  {
+    id:5, method:'pin', methodLabel:'일자형 단블록', product:'단블록', place:'industry', placeLabel:'산업·창고',
+    title:'단블록 일자형 시공 사례',
+    desc:'일자형 단블록(핀 타입) 1000×500×500 적용. 단순한 일자형 라인이 깔끔한 인상을 제공.',
+    stats:[['제품','단블록'],['타입','핀 타입'],['중량','430 kg']],
+    photo:'./images/gallery/05-단블록.jpg'
+  },
+  {
+    id:6, method:'pin', methodLabel:'일자형 단블록', product:'단블록', place:'industry', placeLabel:'산업·창고',
+    title:'단블록 대규모 시공',
+    desc:'산업단지 부지 외주부 단블록 시공. 대형 식생블록의 안정감과 자연 텍스처.',
+    stats:[['제품','단블록'],['연장','대규모']],
+    photo:'./images/gallery/06-단블록.jpg'
+  },
+  {
+    id:7, method:'pin', methodLabel:'일자형 식생', product:'씨드스톤', place:'house', placeLabel:'주거·아파트',
+    title:'씨드스톤 수원 조원동 현장',
+    desc:'씨드스톤 일자형(핀 타입) 1000×500×500. 수원 조원동 주거단지 옹벽 시공.',
+    stats:[['제품','씨드스톤'],['지역','수원 조원동']],
+    photo:'./images/gallery/07-씨드스톤.jpg'
+  },
+  {
+    id:8, method:'pin', methodLabel:'일자형 식생', product:'씨드스톤', place:'industry', placeLabel:'산업·창고',
+    title:'씨드스톤 페인트 공장 현장',
+    desc:'페인트 공장 부지 옹벽에 씨드스톤 시공. 식생 포켓을 통한 친환경 마감.',
+    stats:[['제품','씨드스톤'],['적용','산업부지']],
+    photo:'./images/gallery/08-씨드스톤.jpg'
+  },
+  {
+    id:9, method:'srw', methodLabel:'보강토 옹벽', product:'표준형플러스250', place:'house', placeLabel:'주거·아파트',
+    title:'표준형플러스 250 시공 (1)',
+    desc:'표준형플러스 250 보강토 블록 500×330×250 적용. 8장/㎡ 표준 단위로 안정 시공.',
+    stats:[['제품','표준형+250'],['소요량','8 장/㎡']],
+    photo:'./images/gallery/09-표준플러스.jpg'
+  },
+  {
+    id:10, method:'srw', methodLabel:'보강토 옹벽', product:'표준형플러스250', place:'house', placeLabel:'주거·아파트',
+    title:'표준형플러스 250 시공 (2)',
+    desc:'주거단지 외주부 옹벽에 표준형플러스 250 적용. 캡블록 마감 포함 표준 시공.',
+    stats:[['제품','표준형+250'],['마감','캡블록']],
+    photo:'./images/gallery/10-표준플러스.jpg'
+  }
+];
+
+/* ========== Data: Products (5 Categories) ==========
+   사진은 추후 사용자가 업로드하여 each item.image 경로(예: './images/표준형200.jpg')를
+   채워 넣으면 자동 표시됩니다. image=null 인 경우 placeholder가 표시됩니다.
+==================================================== */
+const PRODUCTS = {
+  small: {
+    title: '소형블록 (보강토 옹벽)',
+    sub: '높이 200~250 mm 단위의 표준형 보강토 옹벽 블록. 일반 옹벽·도로·단지조성 등 가장 광범위하게 사용됩니다.',
+    note: '소요량은 정면 노출면적 기준 환산값이며, 보강재(지오그리드) 간격은 KDS 11 80 10 따라 별도 산정합니다.',
+    items: [
+      { name:'표준형 200',          tag:'STANDARD', size:[460,420,200], weight:'41 kg', usage:'11 장/㎡',  pallet:'36 장/PLT', image:'./images/products/표준형200.jpg' },
+      { name:'디자인블록 혼합형',    tag:'DESIGN',   size:[500,330,200], weight:'34 kg', usage:'10 장/㎡',  pallet:'54 장/PLT', image:'./images/products/디자인블록.jpg' },
+      { name:'표준형플러스 250',    tag:'STANDARD+',size:[500,330,250], weight:'40 kg', usage:'8 장/㎡',   pallet:'45 장/PLT', image:'./images/products/표준형플러스250.jpg' },
+      { name:'렉스톤 250',          tag:'REXTONE',  size:[520,420,250], weight:'50 kg', usage:'7.7 장/㎡', pallet:'30 장/PLT', image:'./images/products/렉스톤250.jpg' },
+      { name:'메가스톤 250',        tag:'MEGASTONE',size:[520,450,250], weight:'60 kg', usage:'7.7 장/㎡', pallet:'30 장/PLT', image:'./images/products/메가스톤250.jpg' },
+      { name:'한스톤',              tag:'HANSTONE', size:[510,440,200], weight:'45 kg', usage:'10 장/㎡',  pallet:'36 장/PLT', image:'./images/products/한스톤.jpg' }
+    ]
+  },
+  large: {
+    title: '대형블록 (식생 / 중력식)',
+    sub: '높이 500 mm, 1톤급 대형 블록. 친환경 식생 옹벽 및 중력식 보강토 구간에 적합합니다.',
+    note: '대형블록은 자중 + 핀/키 연결로 안정성을 확보하며, 식생 포켓을 통한 녹화가 가능합니다.',
+    items: [
+      { name:'식생블록 엠800',       tag:'PIN-TYPE', sub:'(핀 타입)', size:[1000,800,500], weight:'400 kg', usage:'2 장/㎡', pallet:'3 장/PLT', image:'./images/products/식생블록엠800.jpg', eco:true },
+      { name:'식생블록 엠700',       tag:'KEY-TYPE', sub:'(키 타입)', size:[1000,700,500], weight:'300 kg', usage:'2 장/㎡', pallet:'3 장/PLT', image:'./images/products/식생블록엠700.jpg', eco:true },
+      { name:'일자형 단블록',        tag:'PIN-TYPE', sub:'(핀 타입)', size:[1000,500,500], weight:'430 kg', usage:'2 장/㎡', pallet:'3 장/PLT', image:'./images/products/일자형단블록.jpg' },
+      { name:'일자형 씨드스톤',      tag:'PIN-TYPE', sub:'(핀 타입)', size:[1000,500,500], weight:'430 kg', usage:'2 장/㎡', pallet:'3 장/PLT', image:'./images/products/씨드스톤.jpg', eco:true }
+    ]
+  },
+  cap: {
+    title: '마감블록 (Cap Block)',
+    sub: '옹벽 최상단 마감용 블록. 우수 침투 차단과 미관 마감 기능을 동시에 수행합니다.',
+    note: '마감블록은 고정 모르타르 또는 콘크리트 접착제로 최상단에 부착 시공합니다.',
+    items: [
+      { name:'마감블록 100',         tag:'CAP',  size:[500,330,100],  weight:'34 kg',  usage:'22 장/㎡', pallet:'90 장/PLT', image:'./images/products/마감블록100.jpg' },
+      { name:'마감블록 125',         tag:'CAP',  size:[500,330,125],  weight:'37 kg',  usage:'20 장/㎡', pallet:'72 장/PLT', image:'./images/products/마감블록125.jpg' },
+      { name:'식생 캡 (마감형)',     tag:'CAP-L',size:[1000,580,125], weight:'130 kg', usage:'1 장/m',   pallet:'14 장/PLT', image:'./images/products/식생캡.jpg' }
+    ]
+  },
+  grass: {
+    title: '잔디블록 (Grass Block)',
+    sub: '주차장·진입로·녹지 통로 등에서 식생을 유지하면서 하중을 분산시키는 친환경 블록.',
+    note: '식재 시 잔디·들지피류 활용. 우수 투수 및 토양 유실 방지 기능을 제공합니다.',
+    items: [
+      { name:'잔디블록',
+        tag:'GRASS', size:[295,295,100], weight:'12.5 kg', usage:'—', pallet:'120 장/PLT',
+        image:'./images/products/잔디블록-라이트그레이.jpg',
+        colorPhotos:[
+          {name:'라이트 그레이', image:'./images/products/잔디블록-라이트그레이.jpg'},
+          {name:'다크 그레이',   image:'./images/products/잔디블록-다크그레이.jpg'},
+          {name:'빈티지 레드',   image:'./images/products/잔디블록-빈티지레드.jpg'},
+          {name:'샌드 베이지',   image:'./images/products/잔디블록-샌드베이지.jpg'}
+        ]
+      }
+    ]
+  },
+  paving: {
+    title: '보도블록 (Paving Block)',
+    sub: '보행자 도로·광장·주차구획·조경 마감용 콘크리트 보도블록. 빈티지 가공으로 자연스러운 질감을 표현.',
+    note: '바닥 다짐 후 모래 깔기 → 블록 시공 → 줄눈 모래 충전 표준 시공순서를 따릅니다.',
+    items: [
+      { name:'빈티지 보도블록',
+        tag:'PAVING', size:[270,270,70], weight:'12 kg', usage:'—', pallet:'144 장/PLT',
+        image:'./images/products/보도블록-라이트그레이.jpg',
+        colorPhotos:[
+          {name:'라이트 그레이', image:'./images/products/보도블록-라이트그레이.jpg'},
+          {name:'다크 그레이',   image:'./images/products/보도블록-다크그레이.jpg'},
+          {name:'빈티지 레드',   image:'./images/products/보도블록-빈티지레드.jpg'},
+          {name:'샌드 베이지',   image:'./images/products/보도블록-샌드베이지.jpg'}
+        ]
+      }
+    ]
+  },
+  fence: {
+    title: '담장블록 (스플릿 블록)',
+    sub: '담장·외벽·조경 마감용 스플릿 페이스(자연 파면) 블록. 고급스러운 질감과 다양한 색상.',
+    note: '스플릿 가공으로 자연스러운 표면 표현. 조적식 시공으로 담장·맞벽·울타리에 사용됩니다.',
+    items: [
+      { name:'스플릿 블록',
+        tag:'SPLIT-FACE', size:[400,160,200], weight:'20 kg', usage:'—', pallet:'90 장/PLT',
+        image:'./images/products/스플릿블록-기본그레이.jpg',
+        colorPhotos:[
+          {name:'기본 그레이', image:'./images/products/스플릿블록-기본그레이.jpg'},
+          {name:'다크 그레이', image:'./images/products/스플릿블록-다크그레이.jpg'},
+          {name:'빈티지 레드', image:'./images/products/스플릿블록-빈티지레드.jpg'},
+          {name:'샌드 베이지', image:'./images/products/스플릿블록-샌드베이지.jpg'}
+        ]
+      }
+    ]
+  }
+};
+
+/* ========== Tab Routing ========== */
+const tabs = document.querySelectorAll('.tab');
+const pages = document.querySelectorAll('.page');
+function go(tabId){
+  tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===tabId));
+  pages.forEach(p=>p.classList.toggle('active', p.dataset.page===tabId));
+  window.scrollTo({top:0, behavior:'instant'});
+  if(tabId==='gallery') renderGallery();
+  if(tabId==='product') renderProducts(currentCat);
+}
+tabs.forEach(t=>t.addEventListener('click', ()=>go(t.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>{
+  b.addEventListener('click', ()=>go(b.dataset.go));
+});
+
+/* ========== Topbar scroll shadow ========== */
+const topbar = document.getElementById('topbar');
+window.addEventListener('scroll', ()=>{
+  topbar.classList.toggle('scrolled', window.scrollY > 4);
+}, {passive:true});
+
+/* ========== Gallery ========== */
+const filterState = { method:'all', place:'all' };
+const grid = document.getElementById('galleryGrid');
+const emptyState = document.getElementById('emptyState');
+
+document.querySelectorAll('.filter-group').forEach(group=>{
+  const key = group.dataset.filter;
+  group.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      group.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      filterState[key] = chip.dataset.value;
+      renderGallery();
+    });
+  });
+});
+
+function renderGallery(){
+  const list = CASES.filter(c=>{
+    return (filterState.method==='all' || c.method===filterState.method)
+        && (filterState.place==='all'  || c.place===filterState.place);
+  });
+  grid.innerHTML = list.map(c => `
+    <article class="case" data-id="${c.id}">
+      <div class="case-photo">
+        <img src="${c.photo}" alt="${c.title}" loading="lazy">
+        <div class="case-photo-tag">시공 후</div>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">
+          <span class="method">${c.methodLabel}</span>
+          <span>${c.placeLabel}</span>
+        </div>
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+        <div class="case-stats">
+          ${c.stats.map(s=>`<div class="case-stat"><div class="case-stat-key">${s[0]}</div><div class="case-stat-val">${s[1]}</div></div>`).join('')}
+        </div>
+      </div>
+    </article>
+  `).join('');
+  emptyState.style.display = list.length ? 'none':'block';
+}
+
+/* ========== Before/After interaction ========== */
+function bindBA(){
+  document.querySelectorAll('.ba').forEach(ba=>{
+    let dragging = false;
+    const update = (clientX)=>{
+      const rect = ba.getBoundingClientRect();
+      let x = clientX - rect.left;
+      x = Math.max(0, Math.min(rect.width, x));
+      const pct = (x / rect.width * 100).toFixed(2) + '%';
+      ba.style.setProperty('--pos', pct);
+    };
+    const start = (e)=>{
+      dragging = true;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      update(cx);
+      e.preventDefault();
+    };
+    const move = (e)=>{
+      if(!dragging) return;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      update(cx);
+    };
+    const end = ()=>{ dragging=false; };
+    ba.addEventListener('mousedown', start);
+    ba.addEventListener('touchstart', start, {passive:false});
+    window.addEventListener('mousemove', move);
+    window.addEventListener('touchmove', move, {passive:true});
+    window.addEventListener('mouseup', end);
+    window.addEventListener('touchend', end);
+  });
+}
+
+/* ========== Toast ========== */
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>t.classList.remove('show'), 1700);
+}
+
+/* ========== Share ========== */
+document.getElementById('shareBtn').addEventListener('click', async ()=>{
+  try{
+    if(navigator.share){
+      await navigator.share({title:'한성콘크리트', text:'제품 라인업', url: location.href});
+    } else {
+      await navigator.clipboard.writeText(location.href);
+      toast('링크가 복사되었습니다');
+    }
+  } catch(e){ /* user cancelled */ }
+});
+
+document.getElementById('kakaoBtn').addEventListener('click', (e)=>{
+  e.preventDefault();
+  toast('카카오톡 채널 연동 준비중입니다');
+});
+
+/* ========== Products: render ========== */
+let currentCat = 'small';
+const productList = document.getElementById('productList');
+
+function productPhoto(item){
+  // 4-color photo grid (e.g., 담장블록)
+  if(item.colorPhotos && item.colorPhotos.length === 4){
+    return `<div class="product-photo grid4">
+      <div class="color-count-tag">${item.colorPhotos.length}색상</div>
+      ${item.colorPhotos.map(c => `
+        <div class="color-cell">
+          <img src="${c.image}" alt="${item.name} - ${c.name}" loading="lazy">
+          <div class="color-cell-label">${c.name}</div>
+        </div>`).join('')}
+    </div>`;
+  }
+  if(item.image){
+    return `<div class="product-photo">
+      <img src="${item.image}" alt="${item.name}" loading="lazy">
+      ${item.tag ? `<div class="product-tag${item.eco?' eco':''}">${item.tag}</div>` : ''}
+    </div>`;
+  }
+  return `<div class="product-photo placeholder">
+    <div class="ph-icon">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>사진 준비중</span>
+    </div>
+    ${item.tag ? `<div class="product-tag${item.eco?' eco':''}">${item.tag}</div>` : ''}
+  </div>`;
+}
+
+function productCard(item){
+  const [w,d,h] = item.size;
+  const colorsHTML = item.colors ? `
+    <div class="product-colors" aria-label="색상 옵션">
+      ${item.colors.map(c=>`<span class="color-dot" title="${c.name}" style="background:${c.hex}"></span>`).join('')}
+    </div>` : '';
+  return `
+    <article class="product-card">
+      ${productPhoto(item)}
+      <div class="product-body">
+        <h3>${item.name}${item.sub?` <small style="font-weight:600;color:var(--c-text-muted);font-size:11.5px;">${item.sub}</small>`:''}</h3>
+        <div class="product-size"><b>${w}</b><small>×</small><b>${d}</b><small>×</small><b>${h}</b><small> mm</small></div>
+        <div class="product-meta">
+          <div class="pm"><div class="pm-key">중량</div><div class="pm-val">${item.weight}</div></div>
+          <div class="pm"><div class="pm-key">소요량</div><div class="pm-val">${item.usage}</div></div>
+          <div class="pm"><div class="pm-key">파렛트</div><div class="pm-val">${item.pallet}</div></div>
+        </div>
+        ${colorsHTML}
+      </div>
+    </article>
+  `;
+}
+
+function renderProducts(catKey){
+  currentCat = catKey;
+  const cat = PRODUCTS[catKey];
+  if(!cat){ productList.innerHTML = ''; return; }
+  productList.innerHTML = `
+    <div class="cat-header">
+      <span class="eyebrow">${cat.title}</span>
+      <h2>${cat.items.length}종 제품군</h2>
+      <p>${cat.sub}</p>
+    </div>
+    <div class="product-grid">
+      ${cat.items.map(productCard).join('')}
+    </div>
+    ${cat.note ? `<div class="cat-note"><b>※</b> ${cat.note}</div>`:''}
+  `;
+}
+
+document.querySelectorAll('.cat').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.cat);
+    const top = document.querySelector('.cat-bar');
+    if(top){ window.scrollTo({top: top.offsetTop - 60, behavior:'smooth'}); }
+  });
+});
+
+/* Initial render */
+renderGallery();
+renderProducts('small');
+</script>
+</body>
+</html>
